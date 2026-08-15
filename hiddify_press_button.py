@@ -1,0 +1,129 @@
+import time
+from collections.abc import Callable
+
+from pywinauto.mouse import click
+from PIL.Image import Image
+from pywinauto.application import WindowSpecification
+
+from common_functions import centre_rectangle, set_window
+
+DISCONNECTED_LOGO_COLOR = (74, 77, 139)
+CONNECTED_LOGO_COLOR = (68, 163, 52)
+COLOR_TOLERANCE = 5
+MIN_LOGO_PIXELES = 600
+
+
+def is_disconnected_logo_color(r: int, g: int, b: int) -> bool:
+    return is_color_in_logo(r, g, b, DISCONNECTED_LOGO_COLOR)
+
+
+def is_connected_logo_color(r: int, g: int, b: int) -> bool:
+    return is_color_in_logo(r, g, b, CONNECTED_LOGO_COLOR)
+
+
+def is_color_in_logo(r: int, g: int, b: int, color: tuple[int, int, int]) -> bool:
+    return (
+        abs(r - color[0]) <= COLOR_TOLERANCE
+        and abs(g - color[1]) <= COLOR_TOLERANCE
+        and abs(b - color[2]) <= COLOR_TOLERANCE
+    )
+
+
+def find_connect_button(
+    image: Image, is_logo_color: Callable[[int, int, int], bool]
+) -> tuple[int, int] | None:
+    x1, x2, y1, y2 = centre_rectangle(image)
+
+    y_min = None
+    y_max = None
+
+    count_logo_color = 0
+    for y in range(y1, y2):
+        for x in range(x1, x2):
+            pixel = image.getpixel((x, y))
+            if not isinstance(pixel, tuple):
+                continue
+
+            r, g, b = pixel[:3]
+            if is_logo_color(r, g, b):
+                count_logo_color += 1
+                if y_min is None:
+                    y_min = y
+
+                y_max = y
+
+    if y_min is None or y_max is None:
+        return None
+
+    if count_logo_color < MIN_LOGO_PIXELES:
+        return None
+
+    center_x = image.width // 2
+    center_y = (y_min + y_max) // 2
+
+    return center_x, center_y
+
+
+def find_connect_button_in_window(
+    param_window,
+    is_logo_color: Callable[[int, int, int], bool],
+) -> tuple[int, int] | None:
+    image = param_window.capture_as_image()
+    return find_connect_button(image, is_logo_color)
+
+
+def wait_until_hiddify_connected(param_window: WindowSpecification) -> None:
+    while True:
+        btn = find_connect_button_in_window(
+            param_window,
+            is_connected_logo_color,
+        )
+
+        if btn is not None:
+            return
+
+        time.sleep(0.2)
+
+
+def wait_for_connect_button(
+    param_window: WindowSpecification,
+) -> tuple[int, int] | None:
+    for _ in range(20):
+        btn = find_connect_button_in_window(
+            param_window,
+            is_disconnected_logo_color,
+        )
+
+        if btn is not None:
+            return btn
+
+        time.sleep(0.2)
+
+    return None
+
+
+def main():
+    window = set_window("Hiddify")
+    window.set_focus()
+
+    button = wait_for_connect_button(window)
+
+    rect = window.rectangle()
+
+    if button is not None:
+        button_x, button_y = button
+
+        click(
+            button="left",
+            coords=(
+                rect.left + button_x,
+                rect.top + button_y,
+            ),
+        )
+        wait_until_hiddify_connected(window)
+
+    window.close()
+
+
+if __name__ == "__main__":
+    main()
