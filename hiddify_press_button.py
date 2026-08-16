@@ -104,6 +104,9 @@ def wait_for_connect_button(
 
 def main():
     window = set_window("Hiddify")
+    if not window:
+        raise SystemExit()
+
     window.set_focus()
 
     button = wait_for_connect_button(window)
