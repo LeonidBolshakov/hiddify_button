@@ -2,7 +2,7 @@ from collections import Counter
 
 from PIL import Image, ImageDraw
 
-from common_functions import set_window, centre_rectangle
+from src.common.common_functions import set_window, centre_rectangle
 
 NUMBER_OF_MOST_COMMON = 10
 

@@ -5,7 +5,7 @@ from pywinauto.mouse import click
 from PIL.Image import Image
 from pywinauto.application import WindowSpecification
 
-from common_functions import centre_rectangle, set_window
+from src.common.common_functions import centre_rectangle, set_window
 
 DISCONNECTED_LOGO_COLOR = (74, 77, 139)
 CONNECTED_LOGO_COLOR = (68, 163, 52)
