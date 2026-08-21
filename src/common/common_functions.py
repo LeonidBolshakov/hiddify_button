@@ -10,7 +10,7 @@ WINDOW_HEIGHT = 852
 TITLE_HIDDIFY_WINDOW = "Hiddify"
 
 type RGB = tuple[int, int, int]
-type CountRGB = tuple[RGB, int]
+type CountRGB = tuple[RGB, int, int]
 
 
 def show_error(message: str, program_name: str) -> None:

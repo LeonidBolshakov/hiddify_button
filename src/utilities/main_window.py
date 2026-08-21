@@ -11,7 +11,7 @@ from PyQt6.QtWidgets import (
     QMessageBox,
 )
 from utilities.color_table_model import ColorTableModel
-from utilities.colors import determine_color_logo, determine_internal_colors_logo
+from utilities.colors import count_all_colors_window_center
 
 
 class MainWindow(QMainWindow):
@@ -37,10 +37,14 @@ class MainWindow(QMainWindow):
         assert isinstance(self.tableView, QTableView)
 
     def init_table_view(self) -> None:
-        colors = determine_color_logo()
-        # colors = determine_internal_colors_logo()
+        colors = count_all_colors_window_center()
         self.model = ColorTableModel(colors)
         self.tableView.setModel(self.model)
+        self.tableView.horizontalHeader().setSortIndicator(
+            2,
+            Qt.SortOrder.DescendingOrder,
+        )
+        self.tableView.setSortingEnabled(True)
 
         QTimer.singleShot(0, self.managing_column_widths)
 
