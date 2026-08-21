@@ -7,13 +7,17 @@ import pywinauto.timings as pywin_timings
 
 WINDOW_WIDTH = 800
 WINDOW_HEIGHT = 852
+TITLE_HIDDIFY_WINDOW = "Hiddify"
+
+type RGB = tuple[int, int, int]
+type CountRGB = tuple[RGB, int]
 
 
-def show_error(message: str, programm_name: str) -> None:
+def show_error(message: str, program_name: str) -> None:
     ctypes.windll.user32.MessageBoxW(
         0,
         message,
-        programm_name,
+        program_name,
         0x10,
     )
 
@@ -27,14 +31,14 @@ def centre_rectangle(image: Image) -> tuple[int, int, int, int]:
     )
 
 
-def set_window(title: str) -> WindowSpecification | None:
-    window = Desktop(backend="win32").window(title=title)
+def set_window(program_name: str) -> WindowSpecification | None:
+    window = Desktop(backend="win32").window(title=TITLE_HIDDIFY_WINDOW)
     try:
         window.wait("exists", timeout=20)
     except pywin_timings.TimeoutError:
         show_error(
-            "Hiddify не запущен",
-            "Программа нажатия кнопки Hiddify",
+            TITLE_HIDDIFY_WINDOW + " не запущен",
+            program_name,
         )
         return None
 
