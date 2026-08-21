@@ -2,8 +2,8 @@
 
 
 a = Analysis(
-    ['hiddify_press_button.py'],
-    pathex=[],
+    ['src/hiddify/hiddify_press_button.py'],
+    pathex=['src'],
     binaries=[],
     datas=[],
     hiddenimports=[],
