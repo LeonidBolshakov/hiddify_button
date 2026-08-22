@@ -96,18 +96,17 @@ class MainWindow(QMainWindow):
 
         clipboard.setText(text)
 
-        QMessageBox.information(
-            self,
-            "Буфер обмена",
-            f"В буфер обмена выведен текст\n{text}",
+        self.show_message(
+            title="Буфер обмена",
+            text=f"В буфер обмена выведен текст\n{text}",
+            wait=3000,
         )
 
     def connects(self):
         self.btnExit.clicked.connect(self.close)
         self.tableView.clicked.connect(self.table_clicked)
 
-    @staticmethod
-    def show_message(text: str, wait: int) -> None:
+    def show_message(self, title: str, text: str, wait: int) -> None:
         """
         Отображает всплывающее сообщение.
         Сообщение автоматически закрывается через заданное в параметре время.
@@ -116,9 +115,10 @@ class MainWindow(QMainWindow):
         wait - максимальное время нахождения сообщения на экране в мс
         """
         # Создаём окно сообщения
-        msg_box = QMessageBox()
+        msg_box = QMessageBox(self)
         msg_box.setStandardButtons(QMessageBox.StandardButton.Ok)
-        msg_box.setWindowModality(Qt.WindowModality.ApplicationModal)
+        # msg_box.setWindowModality(Qt.WindowModality.ApplicationModal)
+        msg_box.setWindowModality(Qt.WindowModality.WindowModal)
         msg_box.setText(text)
 
         loop = QEventLoop()
