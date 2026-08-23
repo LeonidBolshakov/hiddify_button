@@ -104,20 +104,27 @@ def wait_for_connect_button(
 
 def set_focus_with_retry(
     window: WindowSpecification,
-    atempts: int = 10,
+    attempts: int = 10,
     delay: float = 0.5,
 ) -> None:
-    for atempt in range(atempts):
+    for attempt in range(attempts):
         try:
             window.set_focus()
-        except RuntimeError as error:
-            no_active_desktop = "active desktop" in str(error).lower()
+            return
+        except (RuntimeError, pywintypes.error) as error:
+            is_focus_error = (
+                isinstance(error, pywintypes.error)
+                and error.funcname == "SetForegroundWindow"
+            )
+            no_active_desktop = (
+                isinstance(error, RuntimeError)
+                and "active desktop" in str(error).lower()
+            )
 
-            if not no_active_desktop:
+            if not (is_focus_error or no_active_desktop):
                 raise
 
-            if atempt == atempts - 1:
-
+            if attempt == attempts - 1:
                 raise
 
             time.sleep(delay)
