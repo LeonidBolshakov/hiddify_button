@@ -4,7 +4,7 @@ import numpy as np
 from numpy.typing import NDArray
 from PIL.Image import Image
 
-from common.common_functions import set_window, centre_rectangle, RGB, CountRGB
+from common.common_functions import set_window_hiddify, centre_rectangle, RGB, CountRGB
 
 type RGBArray = NDArray[np.uint8]
 
@@ -92,7 +92,7 @@ class Colors:
     def _get_coordinates_and_image_window_center(
         self,
     ) -> tuple[int, int, int, int, Image]:
-        window_hiddiufy = set_window(
+        window_hiddiufy = set_window_hiddify(
             program_name="Утилита для поиска цвета логотипа",
         )
         if not window_hiddiufy:

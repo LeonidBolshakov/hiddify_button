@@ -31,7 +31,7 @@ def centre_rectangle(image: Image) -> tuple[int, int, int, int]:
     )
 
 
-def set_window(program_name: str) -> WindowSpecification | None:
+def set_window_hiddify(program_name: str) -> WindowSpecification | None:
     window = Desktop(backend="win32").window(title=TITLE_HIDDIFY_WINDOW)
     try:
         window.wait("exists", timeout=20)

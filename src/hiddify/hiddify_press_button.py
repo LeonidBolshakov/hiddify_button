@@ -5,7 +5,7 @@ from pywinauto.mouse import click
 from PIL.Image import Image
 from pywinauto.application import WindowSpecification
 
-from common.common_functions import centre_rectangle, set_window
+from common.common_functions import centre_rectangle, set_window_hiddify
 
 DISCONNECTED_LOGO_COLOR = (74, 77, 139)
 CONNECTED_LOGO_COLOR = (68, 163, 52)
@@ -131,15 +131,15 @@ def set_focus_with_retry(
 
 
 def main():
-    window = set_window("Нажатие на кнопку Hiddify")
-    if not window:
+    window_hiddify = set_window_hiddify(program_name="Нажатие на кнопку Hiddify")
+    if not window_hiddify:
         raise SystemExit()
 
-    set_focus_with_retry(window)
+    set_focus_with_retry(window_hiddify)
 
-    button = wait_for_connect_button(window)
+    button = wait_for_connect_button(window_hiddify)
 
-    rect = window.rectangle()
+    rect = window_hiddify.rectangle()
 
     if button is not None:
         button_x, button_y = button
@@ -151,9 +151,9 @@ def main():
                 rect.top + button_y,
             ),
         )
-        wait_until_hiddify_connected(window)
+        wait_until_hiddify_connected(window_hiddify)
 
-    window.close()
+    window_hiddify.close()
 
 
 if __name__ == "__main__":
