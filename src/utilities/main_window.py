@@ -31,6 +31,7 @@ class MainWindow(QMainWindow):
         ui_file = Path(__file__).with_name("show_collors.ui")
         uic.loadUi(ui_file, self)
         self.setWindowTitle("Утилита для выявления цвета логотипа")
+        print("load_ui")
 
     def check_ui(self) -> None:
         assert isinstance(self.btnExit, QPushButton)
