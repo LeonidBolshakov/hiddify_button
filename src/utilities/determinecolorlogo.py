@@ -20,7 +20,6 @@ from common.common_functions import TITLE_HIDDIFY_WINDOW
 def main():
     app = QApplication(sys.argv)
     window = MainWindow()
-    window.show()
     return_code = app.exec()
     close_hiddyfy_window()
     sys.exit(return_code)

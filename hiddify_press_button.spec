@@ -1,13 +1,24 @@
-# -*- mode: python ; coding: utf-8 -*-
-
-
 a = Analysis(
     ['src/hiddify/hiddify_press_button.py'],
     pathex=['src'],
-    binaries=[],
+    binaries=[
+    (
+        r'.venv\Lib\site-packages\pywin32_system32\pywintypes314.dll',
+        '.'
+    ),
+    (
+        r'.venv\Lib\site-packages\pywin32_system32\pythoncom314.dll',
+        '.'
+    ),
+],
     datas=[],
-    hiddenimports=[],
-    hookspath=[],
+    hiddenimports=[
+        'win32ui',
+        'win32gui',
+        'win32con',
+        'pywintypes',
+        'pythoncom',
+    ],    hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
     excludes=[],

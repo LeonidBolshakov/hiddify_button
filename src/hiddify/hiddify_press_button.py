@@ -6,6 +6,18 @@ from PIL.Image import Image
 from pywinauto.application import WindowSpecification
 
 from common.common_functions import centre_rectangle, set_window_hiddify
+from datetime import datetime
+from pathlib import Path
+
+LOG_FILE = Path(r"C:\Temp\hiddify_debug.log")
+
+
+def debug_log(message: str) -> None:
+    LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    with LOG_FILE.open("a", encoding="utf-8") as file:
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S.%f")
+        file.write(f"{timestamp}  {message}\n")
+
 
 DISCONNECTED_LOGO_COLOR = (74, 77, 139)
 CONNECTED_LOGO_COLOR = (68, 163, 52)
@@ -132,6 +144,7 @@ def set_focus_with_retry(
 
 def main():
     window_hiddify = set_window_hiddify(program_name="Нажатие на кнопку Hiddify")
+
     if not window_hiddify:
         raise SystemExit()
 
@@ -151,6 +164,7 @@ def main():
                 rect.top + button_y,
             ),
         )
+
         wait_until_hiddify_connected(window_hiddify)
 
     window_hiddify.close()
